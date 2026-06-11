@@ -1,70 +1,81 @@
 # GitHub Activity Generator
 
-A script that generates a beautiful GitHub Contributions Graph for the last year by creating commits with backdated timestamps.
+Automatically generates commits every day to keep my contribution graph active.
 
-## Usage
+🤖 Runs via GitHub Actions cron — zero maintenance needed.
 
-```bash
-chmod +x generate.sh
-./generate.sh
-git push origin main --force
-```
+## How it works
 
-## How It Works
+- A Python script creates commits with custom timestamps
+- GitHub Actions triggers it daily at 12:30 UTC
+- Commits are pushed automatically with realistic patterns
+- Some days are skipped (weekends, random rest days)
+- Sometimes fills past dates too for a denser graph
 
-- Creates commits using `GIT_AUTHOR_DATE` and `GIT_COMMITTER_DATE` environment variables
-- Generates realistic patterns (busy weeks, vacations, weekend lulls)
-- Produces 100-400+ commits for a dense contribution graph
+## Stats
+
+- **User:** [sachinsoni27](https://github.com/sachinsoni27)
+- **Frequency:** 1–15 commits on active days
+- **Automation:** Fully hands-free via GitHub Actions
+
+> Built for personal profile aesthetics. Activity ≠ real productivity.
 
 ## Setup Instructions
 
-### Step 1: Repository Setup
+### Step 1: Backfill (One-Time)
 
-Create a new repository on GitHub (e.g., `github-activity-generator`), then clone it locally:
-
-```bash
-git clone https://github.com/yourusername/github-activity-generator.git
-cd github-activity-generator
-```
-
-### Step 2: Generate the Contributions
-
-**Using Bash:**
-```bash
-./generate.sh
-```
-
-**Using Python:**
-```bash
-python3 generate.py
-```
-
-### Step 3: Push to GitHub
+To instantly fill your graph with a year of activity:
 
 ```bash
-# IMPORTANT: This overwrites remote history
+python3 backfill.py
 git push origin main --force
 ```
 
-⚠️ **Caution:** `--force` overwrites the remote branch. Only use this on a personal activity repo, never on a shared project.
+**⚠️ Warning:** This rewrites git history. Only do this on a personal repo!
 
-## Customization
+### Step 2: Enable Daily Automation
 
-Edit the `generate.sh` or `generate.py` script to:
+The GitHub Actions workflow is already set up. Just:
 
-- Change the target year
-- Adjust commit frequency
-- Modify the activity pattern
+1. Go to your repository: https://github.com/sachinsoni27/github-activity-generator
+2. Click **Actions** tab
+3. Enable workflows if prompted
+4. The workflow will run automatically at **12:30 UTC** every day
 
-### Customization Tips for Different Graph Looks
+To test manually:
+- Click **Daily Activity Generator** workflow
+- Click **Run workflow** → **Run workflow**
 
-| Look | Config Change |
+### Step 3: Verify
+
+Check your contribution graph at https://github.com/sachinsoni27
+
+## File Reference
+
+| File | Purpose |
 |---|---|
-| **Dense jungle** | Increase base probability to 0.5+, 5-12 commits/day |
-| **Sparse desert** | Decrease base probability to 0.05 |
-| **Monday-Friday worker** | Set weekend probability to 0 |
-| **Nocturnal hacker** | Shift hours to 22:00-03:00 |
-| **Consistent gardener** | 1-3 commits every single day |
+| `backfill.py` | Run once locally to fill 365 days of history |
+| `daily.py` | Runs via GitHub Actions — creates 1–15 commits daily |
+| `.github/workflows/daily-activity.yml` | Cron schedule — triggers daily.py at 12:30 UTC |
+| `README.md` | This file |
+
+## Timezone Adjustment (Optional)
+
+You're in India (IST = UTC+5:30). Adjust the cron time if needed:
+
+| Time | Cron Expression | IST Equivalent |
+|---|---|---|
+| 12:30 UTC | `30 12 * * *` | 6:00 PM IST |
+| 04:30 UTC | `30 4 * * *` | 10:00 AM IST |
+| 07:00 UTC | `0 7 * * *` | 12:30 PM IST |
+
+The commit timestamps are randomized between 8:00–23:00 regardless of when the Action runs.
+
+## Summary
+
+After setup: ✅ **Zero human intervention needed**
+
+GitHub Actions runs it every day automatically. Your contribution graph will stay green forever.
 
 ## Disclaimer
 
