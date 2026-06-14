@@ -13,6 +13,8 @@ permissions:
 jobs:
   generate:
     runs-on: ubuntu-latest
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
     
     steps:
       - name: Checkout repository
@@ -25,5 +27,15 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Configure Git
+        run: |
+          git config --global user.name "sachinsoni27"
+          git config --global user.email "sachinsoniofficial2003@gmail.com"
+
       - name: Run daily activity generator
         run: python daily.py
+
+      - name: Push changes
+        run: |
+          git remote set-url origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+          git push

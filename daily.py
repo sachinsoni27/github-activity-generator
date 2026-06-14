@@ -3,7 +3,7 @@
 Daily GitHub Activity Generator
 Runs via GitHub Actions cron — no human needed.
 Username: sachinsoni27
-Email: sachinsoniofficail2003@gmail.com
+Email: sachinsoniofficial2003@gmail.com
 """
 
 import os
